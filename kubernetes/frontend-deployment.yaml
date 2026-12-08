@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pariksha-frontend
+  labels:
+    app: pariksha-frontend
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: pariksha-frontend
+
+  template:
+    metadata:
+      labels:
+        app: pariksha-frontend
+
+    spec:
+      containers:
+        - name: pariksha-frontend
+          image: pariksha-frontend:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http

@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pariksha-backend
+  labels:
+    app: pariksha-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pariksha-backend
+  template:
+    metadata:
+      labels:
+        app: pariksha-backend
+    spec:
+      containers:
+        - name: pariksha-backend
+          image: pariksha-backend:v4
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+              name: http
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
